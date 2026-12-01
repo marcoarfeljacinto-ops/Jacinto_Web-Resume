@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="The personal portfolio and resume of Marco Arfel E. Jacinto, Industrial Engineering student at New Era University.">
+  <title>Marco Arfel E. Jacinto — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#171715;--muted:#77766f;--paper:#f5f4f0;--white:#fff;--line:#deddd6;--accent:#a68a64;--dark:#111110;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .nav{position:fixed;z-index:20;top:0;left:0;right:0;background:rgba(245,244,240,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.07)}
+    .nav-inner{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:700;letter-spacing:.12em;font-size:.78rem}.nav-links{display:flex;gap:27px;font-size:.75rem;color:#55554f}.nav-links a:hover{color:var(--accent)}
+    .hero{min-height:100vh;background:var(--dark);color:#f7f5f0;display:grid;align-items:center;padding:112px 0 60px;overflow:hidden;position:relative}
+    .hero:before{content:"";position:absolute;width:620px;height:620px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-190px;top:8%;box-shadow:0 0 0 70px rgba(255,255,255,.018),0 0 0 140px rgba(255,255,255,.012)}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center;position:relative}
+    .eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#b9a17e;font-weight:700}
+    h1{font:600 clamp(3rem,6vw,5.7rem)/1.02 var(--serif);letter-spacing:-.045em;margin:22px 0}
+    .hero-quote{font:500 clamp(1.2rem,2vw,1.65rem)/1.55 var(--serif);color:#e4e0d7;max-width:540px;margin:26px 0 34px}
+    .hero-meta{color:#a9a79f;font-size:.77rem;letter-spacing:.13em;text-transform:uppercase}
+    .hero-photo{height:min(70vh,650px);min-height:460px;position:relative;justify-self:end;width:min(100%,470px)}
+    .hero-photo:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(190,164,126,.65);z-index:0}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 27%;position:relative;z-index:1;filter:saturate(.9)}
+    .hero-bottom{position:absolute;bottom:26px;left:0;right:0;color:#85847d;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;display:flex;justify-content:space-between}
+    .section{padding:112px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px}
+    .kicker{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+    h2{font:600 clamp(2.4rem,4vw,3.8rem)/1.1 var(--serif);letter-spacing:-.035em;margin:10px 0 0}
+    .section-note{max-width:360px;color:var(--muted);font-size:.88rem}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+    .about-mark{background:#e8e5dd;min-height:320px;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-mark strong{font:600 4.5rem/1 var(--serif);color:#a68a64}.about-mark span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#6f6d65}
+    .objective{font:500 1.45rem/1.6 var(--serif);margin:0 0 28px}.body-copy{color:#696860;max-width:650px}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;border-top:1px solid var(--line);margin-top:32px}
+    .fact{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;font-size:.84rem}.fact span:first-child{color:var(--muted)}.fact span:last-child{text-align:right;font-weight:600}
+    .education{background:#eeede7}.timeline{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .edu-card{background:var(--paper);padding:30px;min-height:210px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,box-shadow .25s}
+    .edu-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(0,0,0,.06)}.year{font-size:.72rem;color:var(--accent);letter-spacing:.16em;font-weight:700}.edu-card h3{font:600 1.55rem/1.25 var(--serif);margin:18px 0 7px}.edu-card p{margin:0;color:var(--muted);font-size:.85rem}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .skill{background:var(--paper);padding:30px;min-height:210px}.skill-no{font:500 1.4rem var(--serif);color:var(--accent)}.skill h3{font:600 1.25rem var(--serif);margin:22px 0 8px}.skill p{font-size:.83rem;color:var(--muted);margin:0}
+    .gallery{background:#171715;color:#f5f4f0}.gallery .section-note{color:#aaa89f}.gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .photo-slot{aspect-ratio:3/4;border:1px solid #4b4a44;background:linear-gradient(145deg,#292823,#1c1c19);display:flex;flex-direction:column;justify-content:space-between;padding:15px;color:#a9a69d;position:relative;overflow:hidden}
+    .photo-slot:before{content:"";position:absolute;width:130px;height:130px;border:1px solid #5a554b;border-radius:50%;top:28%;left:50%;transform:translateX(-50%);opacity:.45}
+    .photo-slot:after{content:"";position:absolute;width:180px;height:100px;border:1px solid #5a554b;border-radius:100% 100% 0 0;bottom:12%;left:50%;transform:translateX(-50%);opacity:.45}
+    .photo-slot b,.photo-slot small{position:relative;z-index:1}.photo-slot b{font:500 1.2rem var(--serif)}.photo-slot small{font-size:.63rem;letter-spacing:.12em;text-transform:uppercase}
+    .contact{background:#e8e5dd}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.contact-big{font:600 clamp(2.2rem,4vw,3.6rem)/1.12 var(--serif);margin:14px 0 26px}
+    .contact-link{display:inline-block;border-bottom:1px solid var(--accent);padding-bottom:5px;font-size:1.1rem}
+    .reference{border-left:1px solid #c8c3b8;padding-left:32px}.reference h3{font:600 1.6rem var(--serif);margin:10px 0}.reference p{color:#696860;font-size:.88rem;margin:5px 0}
+    footer{background:var(--dark);color:#aaa89f;padding:24px 0;font-size:.72rem;letter-spacing:.08em}.footer-inner{display:flex;justify-content:space-between;gap:20px}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:800px){.nav-links{gap:13px}.nav-links a{font-size:.66rem}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}.hero-photo{justify-self:start;width:min(88%,440px);height:540px;min-height:0}.hero{padding-bottom:90px}.hero-bottom{bottom:15px}.section{padding:78px 0}.section-head{display:block}.section-note{margin-top:18px}.skills-grid{grid-template-columns:1fr 1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}.photo-slot:last-child{display:none}.reference{padding-left:20px}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.nav-inner{height:64px}.brand{font-size:.67rem}.nav-links{gap:10px}.nav-links a:nth-child(2),.nav-links a:nth-child(4){display:none}.hero-photo{height:440px}.hero-grid{gap:30px}.facts,.timeline,.skills-grid{grid-template-columns:1fr}.fact{font-size:.8rem}.gallery-grid{gap:9px}.photo-slot{padding:11px}.footer-inner{display:block}.footer-inner span{display:block;margin:4px 0}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="#home">MAJ. / PORTFOLIO</a>
+    <div class="nav-links"><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+  </div></nav>
+
+  <header class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">Personal portfolio · 2026</div>
+        <h1>Marco Arfel<br>E. Jacinto</h1>
+        <p class="hero-quote">“I write to build a peaceful life, one quiet truth at a time.”</p>
+        <div class="hero-meta">Industrial Engineering Student<br>New Era University</div>
+      </div>
+      <div class="hero-photo reveal"><img src="assets/marco-portrait.webp" alt="Portrait of Marco Arfel E. Jacinto"></div>
+    </div>
+    <div class="wrap hero-bottom"><span>Curiosity · People · Process</span><span>Scroll to explore ↓</span></div>
+  </header>
+
+  <main>
+    <section class="section" id="about"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">01 / The person behind the work</div><h2>My Personal<br>Information</h2></div><p class="section-note">A little background about who I am, what I value, and the direction I want to grow in.</p></div>
+      <div class="about-grid">
+        <div class="about-mark reveal"><strong>01</strong><span>Personal profile<br>Marco Arfel E. Jacinto</span></div>
+        <div class="reveal">
+          <p class="objective">To gain meaningful professional experience while expanding my knowledge in Industrial Engineering, particularly in business operations, process improvement, and efficient systems.</p>
+          <p class="body-copy">I value understanding people, communicating openly, and working with others toward a shared goal. I hope to combine these strengths with my interest in business and Industrial Engineering to contribute to workplaces that are organized, productive, and people-centered.</p>
+          <div class="facts">
+            <div class="fact"><span>Age</span><span>20</span></div><div class="fact"><span>Date of Birth</span><span>March 28, 2006</span></div>
+            <div class="fact"><span>Place of Birth</span><span>Tagum City, Davao del Norte*</span></div><div class="fact"><span>Gender</span><span>Male</span></div>
+            <div class="fact"><span>Civil Status</span><span>Single</span></div><div class="fact"><span>Citizenship</span><span>Filipino</span></div>
+            <div class="fact"><span>Nationality</span><span>Filipino</span></div><div class="fact"><span>Father</span><span>Arfel A. Jacinto</span></div>
+            <div class="fact"><span>Mother</span><span>Gretchin B. Escabarte</span></div>
+          </div>
+          <p style="font-size:.72rem;color:#89877f;margin-top:12px">*Please confirm the exact place-of-birth wording before publishing.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="section education" id="education"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">02 / Academic background</div><h2>Education<br>Qualification</h2></div><p class="section-note">The learning experiences that have shaped my academic foundation and continue to guide my development.</p></div>
+      <div class="timeline">
+        <article class="edu-card reveal"><div class="year">2008 — 2014</div><div><h3>Elementary Education</h3><p>Maranatha Christian Academy</p></div></article>
+        <article class="edu-card reveal"><div class="year">2015 — 2024</div><div><h3>Secondary Education</h3><p>Sri Emas International School · Malaysia</p></div></article>
+        <article class="edu-card reveal"><div class="year">2024 — PRESENT</div><div><h3>Bachelor of Science in Industrial Engineering</h3><p>New Era University</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="skills"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">03 / Strengths & capabilities</div><h2>Skills &<br>Strengths</h2></div><p class="section-note">People skills and business awareness can be valuable in Industrial Engineering, where systems and people work together.</p></div>
+      <div class="skills-grid">
+        <article class="skill reveal"><div class="skill-no">01</div><h3>Communication</h3><p>Comfortable connecting with different people, sharing ideas, and helping create a welcoming working environment.</p></article>
+        <article class="skill reveal"><div class="skill-no">02</div><h3>Empathy & Understanding</h3><p>Listens to different perspectives and considers people's needs when approaching a concern or decision.</p></article>
+        <article class="skill reveal"><div class="skill-no">03</div><h3>Team Collaboration</h3><p>Enjoys working with others, building trust, and contributing to a shared objective.</p></article>
+        <article class="skill reveal"><div class="skill-no">04</div><h3>Business Awareness</h3><p>Interested in how businesses operate, serve customers, manage resources, and improve their performance.</p></article>
+        <article class="skill reveal"><div class="skill-no">05</div><h3>Problem-Solving Mindset</h3><p>Willing to understand a situation, consider possible solutions, and look for more effective ways to work.</p></article>
+        <article class="skill reveal"><div class="skill-no">06</div><h3>Adaptability</h3><p>Open to learning new tasks, adjusting to different environments, and continuously developing new knowledge.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section gallery" id="gallery"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">04 / Moments & memories</div><h2>Photo Journal</h2></div><p class="section-note">Five spaces reserved for personal, academic, and professional photographs. Replace each frame with a photo you want to share.</p></div>
+      <div class="gallery-grid">
+        <div class="photo-slot"><b>01</b><small>Personal portrait</small></div>
+        <div class="photo-slot"><b>02</b><small>Academic life</small></div>
+        <div class="photo-slot"><b>03</b><small>Projects & work</small></div>
+        <div class="photo-slot"><b>04</b><small>Experiences</small></div>
+        <div class="photo-slot"><b>05</b><small>Memorable moments</small></div>
+      </div>
+    </div></section>
+
+    <section class="section contact" id="contact"><div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal"><div class="kicker">05 / Get in touch</div><h2>Contact<br>Information</h2><p class="contact-big">Let’s connect<br>and create value.</p><p style="color:#696860">For professional inquiries and opportunities:</p><a class="contact-link" href="tel:+639153515931">0915 351 5931</a></div>
+        <div class="reference reveal"><div class="kicker">Professional reference</div><h3>Dr. Dhalia Domingo</h3><p>Faculty</p><p>New Era University · College of Arts and Sciences</p><p>Tel. No. 9814221 local 3833</p></div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 MARCO ARFEL E. JACINTO</span><span>PERSONAL PORTFOLIO · INDUSTRIAL ENGINEERING</span></div></footer>
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
